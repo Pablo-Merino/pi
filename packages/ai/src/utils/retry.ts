@@ -63,11 +63,11 @@ const RETRYABLE_PROVIDER_ERROR_PATTERN = buildProviderErrorPattern([
 	"websocket.?closed",
 	"websocket.?error",
 
-	// Premature stream endings from SDKs and transports. Anthropic can throw
-	// "stream ended without ..." and "Anthropic stream ended before message_stop"
-	// (#4433); Bedrock/Smithy can throw an HTTP/2 no-response error (#3594).
+	// Premature stream endings from SDKs and transports. OpenAI and Anthropic can
+	// throw "stream ended before ..."; other SDKs throw "ended without ...".
+	// Bedrock/Smithy can throw an HTTP/2 no-response error (#3594).
 	"ended without",
-	"stream ended before message_stop",
+	"stream ended before",
 	"http2 request did not get a response",
 
 	// Provider-requested retry delay cap failures should flow through the outer
